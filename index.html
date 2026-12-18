@@ -265,7 +265,7 @@ addEventListener('hashchange',fromHash);
     }catch(_){H.forEach(x=>x.b.disabled=false);msg.textContent='Не получилось отправить, попробуй ещё раз.'}
   }));
 }
-fetch('episodes.json').then(r=>r.json()).then(d=>{eps=d;render();renderSel();if(!fromHash()){const p=playable();if(p.length)show(p[0])}}).catch(()=>{$('wTitle').textContent='Не удалось загрузить серии'});
+fetch('episodes.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{eps=d;render();renderSel();if(!fromHash()){const p=playable();if(p.length)show(p[0])}}).catch(()=>{$('wTitle').textContent='Не удалось загрузить серии'});
 }
 </script>
 </body>
